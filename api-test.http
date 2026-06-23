@@ -1,0 +1,39 @@
+### 1. Đăng nhập với tư cách ROLE_ADMIN (admin/admin123)
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Gọi API danh sách tác phẩm với tư cách ROLE_ADMIN (Thấy toàn bộ 4 tác phẩm)
+# Thay thế chuỗi token dưới đây bằng accessToken nhận được từ bước 1
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer <admin_accessToken>
+
+### 3. Đăng nhập với tư cách ROLE_ARTIST (artist1/artist123)
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist1",
+  "password": "artist123"
+}
+
+### 4. Gọi API danh sách tác phẩm với tư cách ROLE_ARTIST 1 (Thấy Starry Night, The Scream, và tác phẩm ẩn Sunflowers của chính mình)
+# Thay thế chuỗi token dưới đây bằng accessToken nhận được từ bước 3
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer <artist1_accessToken>
+
+### 5. Thử truy xuất danh sách khi không truyền Access Token (Kỳ vọng: Lỗi 401 Unauthorized)
+GET http://localhost:8080/api/gallery/artworks
+
+### 6. Đăng xuất tài khoản admin
+# Thay thế chuỗi token dưới đây bằng admin_accessToken hợp lệ để xác thực đăng xuất
+POST http://localhost:8080/api/gallery/auth/logout
+Authorization: Bearer <admin_accessToken>
+
+### 7. Gọi lại API lấy danh sách bằng admin_accessToken cũ sau khi logout (Kỳ vọng: Lỗi 401 Unauthorized)
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer <admin_accessToken>
